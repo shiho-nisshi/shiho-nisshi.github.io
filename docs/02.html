@@ -41,8 +41,16 @@
   }
   .xref-caption { color: #6b7280; }
   .xref-list { margin: .2em 0 0; padding-left: 1.5em; list-style: disc; }
+  /* 正誤記事の訂正1件（seg）の後ろに置く、訂正対象の記事へのリンク。本文の文字列ではないので、
+     校正フォーム（proof.js）は .seg-ref を読まない */
+  .seg-ref { font-size: .8rem; margin: 0 .3em; padding: 0 .5em; border: 1px solid #e5e7eb; border-radius: 9999px; }
+  .seg-ref::before { content: "→ "; color: #6b7280; }
+  .errata-text { color: #4b5563; }
 
   /* 同名の人物が出てくる記事のある氏名（クリックで日付の並びを開く） */
+  /* 正誤による訂正のある文字（title に訂正を出す）と、脱字の位置 */
+  .ed { text-decoration: underline dotted #d97706; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .ed-supplied::after { content: "‸"; color: #d97706; font-weight: bold; }
   .pn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
         text-decoration: underline dotted #9ca3af; text-underline-offset: 3px; }
   .pn:hover, .pn[aria-expanded="true"] { color: #2563eb; text-decoration-color: #2563eb; }
@@ -2560,7 +2568,7 @@
 大平宗乾
 淸水松龍
 西光賴應</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-104" class="text-blue-600 hover:underline xref-link">a02-104 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-104" class="text-blue-600 hover:underline xref-link">a02-104 ○正誤</a><span class="errata-text">「第六號筑摩縣ヘ指令ニ大平宗乾トアルハ乾宗ノ誤リナリ因テ此ニ正ス」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-074" data-type-base="伺" data-pid="1366791" data-frame="83">
@@ -2741,7 +2749,7 @@
 スルヲ覺ラサル者ハ答四十ノ所他人ノ捕得スルヲ以テ
 等ヲ減シ答三十過誤ノ情憫諒スヘキヲ以テ贖ヲ聽ス
 贖罪金二圓二十五錢　嘉平</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a><span class="errata-text">「後第七號大分縣伺樽吉罪案指令中脫監逃走云々トアルハ改定獄囚脫監及反獄逃走條例懲役塲再逃以上ノ者ヲ以テ擬シノ誤リ同嘉平罪案指令中答四十トアルハ懲役四十日ノ誤リ後ノ答三十ハ全ク衍文ナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-079" data-type-base="伺" data-pid="1366791" data-frame="90">
@@ -3197,7 +3205,7 @@
 邏卒　酒井猛雄
 其方共儀本月九日夜牛込簞笥町法正寺ニオイテ强賊捕
 縛之節傷ヲ負候ニ付爲其手當金拾圓宛下賜候事</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a><span class="errata-text">「後第八號警保寮申渡ニ邏卒大平作右衛門トアルハ作左衛門ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-095" data-type-base="伺" data-pid="1366791" data-frame="103">
@@ -3387,7 +3395,7 @@
 香川直藏
 平奥鐵藏
 井上小太郞</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a><span class="errata-text">「名東縣伺ノ罪案節錄ニ平奧淺藏トアルハ鐵藏ノ誤リナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-101" data-type-base="伺" data-pid="1366791" data-frame="109">
@@ -3468,9 +3476,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366791/1/110" target="_blank" rel="noopener">原本 コマ110 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">第六號筑摩縣ヘ指令ニ大平宗乾トアルハ乾宗ノ誤リナ
-リ因テ此ニ正ス</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a02-073" class="text-blue-600 hover:underline xref-link">a02-073 ○筑摩縣伺</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">第六號筑摩縣ヘ指令ニ大平宗乾トアルハ乾宗ノ誤リナ
+リ因テ此ニ正ス</span><span class="seg-ref"><a href="#a02-073" class="text-blue-600 hover:underline xref-link">a02-073 ○筑摩縣伺</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -3980,7 +3988,7 @@
 指令
 賊盜律攺定寄盜條例　盜三犯五十〓圓以上
 懲役終身〔賍金八十八圓餘〕　林吉</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a><span class="errata-text">「後第十號酒田縣伺ノ指令ニ盜三犯五十窃圓ノ窃字ハ盜字ノ上ニアルヘシ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-121" data-type-base="伺" data-pid="1366791" data-frame="128">
@@ -4213,7 +4221,7 @@
 倒シ反獄致逃亡候段同縣ヨリ申出候條各地方官於テ嚴
 密遂捜索捕縛相成候ハヽ同縣ヘ引渡其段可屆出事〔人
 相書畧之〕</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-161" class="text-blue-600 hover:underline xref-link">a02-161 ○正誤</a><span class="errata-text">「同號第百十六號布達ニ荒島郡トアルハ鹿島郡ナリ」</span></div></div>
   </div>
 </section>
 </div>
@@ -4958,7 +4966,7 @@
 十日事情ヲ憫諒シテ贖ヲ聽ス
 贖罪金三圓宛　淺井吉五郞
 本潮利助</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-194" class="text-blue-600 hover:underline xref-link">a02-194 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a02-194" class="text-blue-600 hover:underline xref-link">a02-194 ○正誤</a><span class="errata-text">「後第十二號敦賀縣伺中課同死ノ課ハ謀ノ誤ナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-156" data-type-base="伺" data-pid="1366791" data-frame="155">
@@ -5077,17 +5085,17 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366791/1/158" target="_blank" rel="noopener">原本 コマ158 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">後第七號大分縣伺樽吉罪案指令中脫監逃走云々トア
+    <div class="item-body text-base leading-relaxed"><span class="seg">後第七號大分縣伺樽吉罪案指令中脫監逃走云々トア
 ルハ改定獄囚脫監及反獄逃走條例懲役塲再逃以上ノ
 者ヲ以テ擬シノ誤リ同嘉平罪案指令中答四十トアル
-ハ懲役四十日ノ誤リ後ノ答三十ハ全ク衍文ナリ
-後第八號警保寮申渡ニ邏卒大平作右衛門トアルハ作
-左衛門ノ誤リ名東縣伺ノ罪案節錄ニ平奧淺藏トアル
-ハ鐵藏ノ誤リナリ
-後第十號酒田縣伺ノ指令ニ盜三犯五十窃圓ノ窃字ハ
-盜字ノ上ニアルヘシ
-同號第百十六號布達ニ荒島郡トアルハ鹿島郡ナリ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a02-078" class="text-blue-600 hover:underline xref-link">a02-078 ○大分縣伺</a>、<a href="#a02-094" class="text-blue-600 hover:underline xref-link">a02-094 ○警保寮申渡</a>、<a href="#a02-100" class="text-blue-600 hover:underline xref-link">a02-100 ○名東縣伺〔伺書畧之〕</a>、<a href="#a02-120" class="text-blue-600 hover:underline xref-link">a02-120 ○酒田縣伺</a>、<a href="#a02-128" class="text-blue-600 hover:underline xref-link">a02-128 ○第百十六號布達</a></div></div>
+ハ懲役四十日ノ誤リ後ノ答三十ハ全ク衍文ナリ</span><span class="seg-ref"><a href="#a02-078" class="text-blue-600 hover:underline xref-link">a02-078 ○大分縣伺</a></span>
+<span class="seg">後第八號警保寮申渡ニ邏卒大平作右衛門トアルハ作
+左衛門ノ誤リ</span><span class="seg-ref"><a href="#a02-094" class="text-blue-600 hover:underline xref-link">a02-094 ○警保寮申渡</a></span><span class="seg">名東縣伺ノ罪案節錄ニ平奧淺藏トアル
+ハ鐵藏ノ誤リナリ</span><span class="seg-ref"><a href="#a02-100" class="text-blue-600 hover:underline xref-link">a02-100 ○名東縣伺〔伺書畧之〕</a></span>
+<span class="seg">後第十號酒田縣伺ノ指令ニ盜三犯五十窃圓ノ窃字ハ
+盜字ノ上ニアルヘシ</span><span class="seg-ref"><a href="#a02-120" class="text-blue-600 hover:underline xref-link">a02-120 ○酒田縣伺</a></span>
+<span class="seg">同號第百十六號布達ニ荒島郡トアルハ鹿島郡ナリ</span><span class="seg-ref"><a href="#a02-128" class="text-blue-600 hover:underline xref-link">a02-128 ○第百十六號布達</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -5952,8 +5960,8 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366791/1/182" target="_blank" rel="noopener">原本 コマ182 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">後第十二號敦賀縣伺中課同死ノ課ハ謀ノ誤ナリ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a02-155" class="text-blue-600 hover:underline xref-link">a02-155 ○敦賀縣伺</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">後第十二號敦賀縣伺中課同死ノ課ハ謀ノ誤ナリ</span><span class="seg-ref"><a href="#a02-155" class="text-blue-600 hover:underline xref-link">a02-155 ○敦賀縣伺</a></span></div>
+    
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-195" data-type-base="article" data-pid="1366791" data-frame="182">
@@ -6820,7 +6828,7 @@
     <div class="font-semibold text-base mb-1">○</div>
     <div class="item-body text-base leading-relaxed"><table class="jinji"><tr><td>任司法少撿事</td><td>八等出仕</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">本田親英</button></td></tr><tr><td>任司法權少撿事</td><td>九等出仕</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">野副勤有</button></td></tr><tr><td>任司法權中檢部</td><td>十三等出仕</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">中岡藹</button></td></tr><tr><td>補十二等出仕</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">中島方弼</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">村山長富</button></td></tr><tr><td>補十三等出仕</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">山田小太郞</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">岡村爲藏</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">田中篤義</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">戶原祐之</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">久保成孚</button></td></tr><tr><td>補十四等出仕</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">高屋康功</button></td></tr><tr><td>補十五等出仕</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">北條新三郞</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">久保木勇</button></td></tr><tr><td>同</td><td>等外一等出仕</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">三宅定次</button></td></tr><tr><td>同</td><td>同</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">橋本春誠</button></td></tr><tr><td>同</td><td>警保寮等外一等出仕</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">下村四郞</button></td></tr><tr><td>補十三等出仕</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">藤井齋介</button></td></tr><tr><td>同</td><td></td><td>大坪種眞</td></tr><tr><td></td><td>權中撿部</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">中岡藹</button></td></tr><tr><td colspan="3">臨時御用ニ付名東縣出張申付候事</td></tr><tr><td></td><td>權中撿事</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">園田弘</button></td></tr><tr><td colspan="3">神奈川裁判所在勤申達置候所御用都合有之不及其儀候
 事</td></tr></table></div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="03.html#a03-019" class="text-blue-600 hover:underline xref-link">a03-019 ○正誤</a></div></div><div class="xref"><span class="xref-caption">人名アーカイブス（同名の人物）:</span><ul class="xref-list"><li><a href="https://person-archive.github.io/docs/3693308.html#fuken_3693308-0003" class="text-blue-600 hover:underline xref-link">本田親英　官員履歴1（明治8‐13年）</a></li><li><a href="https://person-archive.github.io/docs/3692917.html#fuken_3692917-0004" class="text-blue-600 hover:underline xref-link">野副勤有　東京府史料　附録之部　履歴2（明治元‐8年）</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0403" class="text-blue-600 hover:underline xref-link">野副勤有　明治十二年明治天皇御下命「人物写真帖」</a></li><li><a href="https://person-archive.github.io/docs/3691601.html#fuken_3691601-0249" class="text-blue-600 hover:underline xref-link">中島方弼　印旛県歴史（明治4‐6年）</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0387" class="text-blue-600 hover:underline xref-link">岡村爲藏　明治十二年明治天皇御下命「人物写真帖」</a></li><li><a href="https://person-archive.github.io/docs/3688629.html#fuken_3688629-0137" class="text-blue-600 hover:underline xref-link">戶原祐之　旧佐賀県史稿　制度之部　禁令・官員履歴（明治8・9年）</a></li><li><a href="https://person-archive.github.io/docs/3691832.html#fuken_3691832-0119" class="text-blue-600 hover:underline xref-link">戶原祐之　旧佐賀県史稿　附録　官員履歴　上（明治2‐8年）</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0392" class="text-blue-600 hover:underline xref-link">園田弘　明治十二年明治天皇御下命「人物写真帖」</a></li></ul></div><template class="pn-data" data-name="本田親英"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a02-180" href="#a02-180">明治6年7月25日</a>、<span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a07-059" href="07.html#a07-059">明治7年3月8日</a></div></template><template class="pn-data" data-name="野副勤有"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a02-180" href="#a02-180">明治6年7月25日</a>、<span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a03-136" href="03.html#a03-136">明治6年8月9日</a>、<a class="text-blue-600 hover:underline xref-link" title="a07-256" href="07.html#a07-256">明治7年3月29日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-119" href="14.html#a14-119">明治7年10月7日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-065" href="15.html#a15-065">明治7年11月2日</a>、<a class="text-blue-600 hover:underline xref-link" title="a18-168" href="18.html#a18-168">明治8年1月23日</a></div></template><template class="pn-data" data-name="中岡藹"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a08-130" href="08.html#a08-130">明治7年4月10日</a>、<a class="text-blue-600 hover:underline xref-link" title="a12-151" href="12.html#a12-151">明治7年8月20日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-052" href="14.html#a14-052">明治7年10月5日</a></div></template><template class="pn-data" data-name="中島方弼"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a15-021" href="15.html#a15-021">明治7年11月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-056" href="22.html#a22-056">明治8年10月29日</a></div></template><template class="pn-data" data-name="村山長富"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a10-051" href="10.html#a10-051">明治7年6月7日</a></div></template><template class="pn-data" data-name="山田小太郞"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a05-139" href="05.html#a05-139">明治7年1月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a16-061" href="16.html#a16-061">明治7年11月4日</a>、<a class="text-blue-600 hover:underline xref-link" title="a16-063" href="16.html#a16-063">明治7年11月26日</a>、<a class="text-blue-600 hover:underline xref-link" title="a21-242" href="21.html#a21-242">明治8年9月20日</a></div></template><template class="pn-data" data-name="岡村爲藏"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a08-114" href="08.html#a08-114">明治7年4月8日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-116" href="15.html#a15-116">明治7年11月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a18-080" href="18.html#a18-080">明治8年1月12日</a></div></template><template class="pn-data" data-name="田中篤義"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a15-065" href="15.html#a15-065">明治7年11月2日</a>、<a class="text-blue-600 hover:underline xref-link" title="a21-273" href="21.html#a21-273">明治8年10月2日</a>、<a class="text-blue-600 hover:underline xref-link" title="a26-114" href="26.html#a26-114">明治9年5月4日</a></div></template><template class="pn-data" data-name="戶原祐之"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a08-115" href="08.html#a08-115">明治7年4月8日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-016" href="15.html#a15-016">明治7年10月17日</a></div></template><template class="pn-data" data-name="久保成孚"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-217" href="14.html#a14-217">明治7年10月10日</a></div></template><template class="pn-data" data-name="高屋康功"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-217" href="14.html#a14-217">明治7年10月10日</a></div></template><template class="pn-data" data-name="北條新三郞"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a13-105" href="13.html#a13-105">明治7年9月16日</a></div></template><template class="pn-data" data-name="久保木勇"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-158" href="14.html#a14-158">明治7年10月8日</a></div></template><template class="pn-data" data-name="三宅定次"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-082" href="14.html#a14-082">明治7年10月8日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-097" href="15.html#a15-097">明治7年11月4日</a></div></template><template class="pn-data" data-name="橋本春誠"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a16-257" href="16.html#a16-257">明治7年12月27日</a></div></template><template class="pn-data" data-name="下村四郞"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-119" href="14.html#a14-119">明治7年10月7日</a></div></template><template class="pn-data" data-name="藤井齋介"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-045" href="14.html#a14-045">明治7年10月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-160" href="14.html#a14-160">明治7年10月9日</a>、<a class="text-blue-600 hover:underline xref-link" title="a16-237" href="16.html#a16-237">明治7年12月27日</a></div></template><template class="pn-data" data-name="園田弘"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a02-026" href="#a02-026">明治6年7月13日</a>、<span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a22-216" href="22.html#a22-216">明治8年12月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a26-176" href="26.html#a26-176">明治9年5月18日</a></div></template>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="03.html#a03-019" class="text-blue-600 hover:underline xref-link">a03-019 ○正誤</a><span class="errata-text">「後第十七號初葉大坪種眞トアルハ眞種ノ誤マリ」</span></div></div><div class="xref"><span class="xref-caption">人名アーカイブス（同名の人物）:</span><ul class="xref-list"><li><a href="https://person-archive.github.io/docs/3693308.html#fuken_3693308-0003" class="text-blue-600 hover:underline xref-link">本田親英　官員履歴1（明治8‐13年）</a></li><li><a href="https://person-archive.github.io/docs/3692917.html#fuken_3692917-0004" class="text-blue-600 hover:underline xref-link">野副勤有　東京府史料　附録之部　履歴2（明治元‐8年）</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0403" class="text-blue-600 hover:underline xref-link">野副勤有　明治十二年明治天皇御下命「人物写真帖」</a></li><li><a href="https://person-archive.github.io/docs/3691601.html#fuken_3691601-0249" class="text-blue-600 hover:underline xref-link">中島方弼　印旛県歴史（明治4‐6年）</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0387" class="text-blue-600 hover:underline xref-link">岡村爲藏　明治十二年明治天皇御下命「人物写真帖」</a></li><li><a href="https://person-archive.github.io/docs/3688629.html#fuken_3688629-0137" class="text-blue-600 hover:underline xref-link">戶原祐之　旧佐賀県史稿　制度之部　禁令・官員履歴（明治8・9年）</a></li><li><a href="https://person-archive.github.io/docs/3691832.html#fuken_3691832-0119" class="text-blue-600 hover:underline xref-link">戶原祐之　旧佐賀県史稿　附録　官員履歴　上（明治2‐8年）</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0392" class="text-blue-600 hover:underline xref-link">園田弘　明治十二年明治天皇御下命「人物写真帖」</a></li></ul></div><template class="pn-data" data-name="本田親英"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a02-180" href="#a02-180">明治6年7月25日</a>、<span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a07-059" href="07.html#a07-059">明治7年3月8日</a></div></template><template class="pn-data" data-name="野副勤有"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a02-180" href="#a02-180">明治6年7月25日</a>、<span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a03-136" href="03.html#a03-136">明治6年8月9日</a>、<a class="text-blue-600 hover:underline xref-link" title="a07-256" href="07.html#a07-256">明治7年3月29日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-119" href="14.html#a14-119">明治7年10月7日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-065" href="15.html#a15-065">明治7年11月2日</a>、<a class="text-blue-600 hover:underline xref-link" title="a18-168" href="18.html#a18-168">明治8年1月23日</a></div></template><template class="pn-data" data-name="中岡藹"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a08-130" href="08.html#a08-130">明治7年4月10日</a>、<a class="text-blue-600 hover:underline xref-link" title="a12-151" href="12.html#a12-151">明治7年8月20日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-052" href="14.html#a14-052">明治7年10月5日</a></div></template><template class="pn-data" data-name="中島方弼"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a15-021" href="15.html#a15-021">明治7年11月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-056" href="22.html#a22-056">明治8年10月29日</a></div></template><template class="pn-data" data-name="村山長富"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a10-051" href="10.html#a10-051">明治7年6月7日</a></div></template><template class="pn-data" data-name="山田小太郞"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a05-139" href="05.html#a05-139">明治7年1月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a16-061" href="16.html#a16-061">明治7年11月4日</a>、<a class="text-blue-600 hover:underline xref-link" title="a16-063" href="16.html#a16-063">明治7年11月26日</a>、<a class="text-blue-600 hover:underline xref-link" title="a21-242" href="21.html#a21-242">明治8年9月20日</a></div></template><template class="pn-data" data-name="岡村爲藏"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a08-114" href="08.html#a08-114">明治7年4月8日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-116" href="15.html#a15-116">明治7年11月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a18-080" href="18.html#a18-080">明治8年1月12日</a></div></template><template class="pn-data" data-name="田中篤義"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a15-065" href="15.html#a15-065">明治7年11月2日</a>、<a class="text-blue-600 hover:underline xref-link" title="a21-273" href="21.html#a21-273">明治8年10月2日</a>、<a class="text-blue-600 hover:underline xref-link" title="a26-114" href="26.html#a26-114">明治9年5月4日</a></div></template><template class="pn-data" data-name="戶原祐之"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a08-115" href="08.html#a08-115">明治7年4月8日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-016" href="15.html#a15-016">明治7年10月17日</a></div></template><template class="pn-data" data-name="久保成孚"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-217" href="14.html#a14-217">明治7年10月10日</a></div></template><template class="pn-data" data-name="高屋康功"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-217" href="14.html#a14-217">明治7年10月10日</a></div></template><template class="pn-data" data-name="北條新三郞"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a13-105" href="13.html#a13-105">明治7年9月16日</a></div></template><template class="pn-data" data-name="久保木勇"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-158" href="14.html#a14-158">明治7年10月8日</a></div></template><template class="pn-data" data-name="三宅定次"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-082" href="14.html#a14-082">明治7年10月8日</a>、<a class="text-blue-600 hover:underline xref-link" title="a15-097" href="15.html#a15-097">明治7年11月4日</a></div></template><template class="pn-data" data-name="橋本春誠"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a16-257" href="16.html#a16-257">明治7年12月27日</a></div></template><template class="pn-data" data-name="下村四郞"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-119" href="14.html#a14-119">明治7年10月7日</a></div></template><template class="pn-data" data-name="藤井齋介"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-045" href="14.html#a14-045">明治7年10月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-160" href="14.html#a14-160">明治7年10月9日</a>、<a class="text-blue-600 hover:underline xref-link" title="a16-237" href="16.html#a16-237">明治7年12月27日</a></div></template><template class="pn-data" data-name="園田弘"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a02-026" href="#a02-026">明治6年7月13日</a>、<span class="pn-self">明治6年7月28日</span>、<a class="text-blue-600 hover:underline xref-link" title="a22-216" href="22.html#a22-216">明治8年12月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a26-176" href="26.html#a26-176">明治9年5月18日</a></div></template>
   </div>
 </section>
 </div>
@@ -7735,7 +7743,7 @@
 布達遞送ノ遲延ニ因ルヲ以テ罪ノ問フ可ナシ
 無罪　中川渚
 西山高久</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="03.html#a03-030" class="text-blue-600 hover:underline xref-link">a03-030 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="03.html#a03-030" class="text-blue-600 hover:underline xref-link">a03-030 ○正誤</a><span class="errata-text">「後第十九號岩手縣廻中川渚進退伺擬律文中遣ハ遺ノ誤ナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a02-258" data-type-base="伺" data-pid="1366791" data-frame="236">
@@ -8070,6 +8078,6 @@ revealHashTarget();
 addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=83c69186" defer></script>
+<script src="../proof.js?v=8e2dc057" defer></script>
 </body>
 </html>

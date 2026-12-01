@@ -41,8 +41,16 @@
   }
   .xref-caption { color: #6b7280; }
   .xref-list { margin: .2em 0 0; padding-left: 1.5em; list-style: disc; }
+  /* 正誤記事の訂正1件（seg）の後ろに置く、訂正対象の記事へのリンク。本文の文字列ではないので、
+     校正フォーム（proof.js）は .seg-ref を読まない */
+  .seg-ref { font-size: .8rem; margin: 0 .3em; padding: 0 .5em; border: 1px solid #e5e7eb; border-radius: 9999px; }
+  .seg-ref::before { content: "→ "; color: #6b7280; }
+  .errata-text { color: #4b5563; }
 
   /* 同名の人物が出てくる記事のある氏名（クリックで日付の並びを開く） */
+  /* 正誤による訂正のある文字（title に訂正を出す）と、脱字の位置 */
+  .ed { text-decoration: underline dotted #d97706; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .ed-supplied::after { content: "‸"; color: #d97706; font-weight: bold; }
   .pn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
         text-decoration: underline dotted #9ca3af; text-underline-offset: 3px; }
   .pn:hover, .pn[aria-expanded="true"] { color: #2563eb; text-decoration-color: #2563eb; }
@@ -675,7 +683,7 @@
 候條此段相伺候也
 指令
 印紙貼用不足者ノ例ニ照準シ處分スヘシ</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-164" class="text-blue-600 hover:underline xref-link">a18-164 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-164" class="text-blue-600 hover:underline xref-link">a18-164 ○正誤</a><span class="errata-text">「本年第二號三丁埼玉裁判所伺ノ指令ニ甲第二十號布達トアルハ二十一號」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-020" data-type-base="伺" data-pid="1366807" data-frame="14">
@@ -1049,10 +1057,10 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/22" target="_blank" rel="noopener">原本 コマ22 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">昨七年第貳百十二號七葉達書大八木ノ上ニ大解部ノ三
-字ヲ脫シ同號十葉八行白川縣伺ニ與ルヘキ筈ニ有之ト
-アルハ無之ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="16.html#a16-224" class="text-blue-600 hover:underline xref-link">a16-224 〔達書〕</a>、<a href="16.html#a16-227" class="text-blue-600 hover:underline xref-link">a16-227 〔白川縣伺〕七年十一月八日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">昨七年第貳百十二號七葉達書大八木ノ上ニ大解部ノ三
+字ヲ脫シ</span><span class="seg-ref"><a href="16.html#a16-224" class="text-blue-600 hover:underline xref-link">a16-224 〔達書〕</a></span><span class="seg">同號十葉八行白川縣伺ニ與ルヘキ筈ニ有之ト
+アルハ無之ノ誤リ</span><span class="seg-ref"><a href="16.html#a16-227" class="text-blue-600 hover:underline xref-link">a16-227 〔白川縣伺〕七年十一月八日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -1405,7 +1413,7 @@
 山田武右衛門高木トモノ全髪ヲ裁斷ス鬪毆律髪ヲ髠ス
 ル者ニ擬シ情狀ヲ酌量シテ三等減シ懲役八十日ニ科ス
 ヘ</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-104" class="text-blue-600 hover:underline xref-link">a18-104 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-104" class="text-blue-600 hover:underline xref-link">a18-104 ○正誤</a><span class="errata-text">「本年第三號十七丁十一行島根縣伺ノ戀情ニ及シトアルハ反シ同十八丁六行同伺ノ所女トアルハ處女ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-046" data-type-base="伺" data-pid="1366807" data-frame="32">
@@ -1498,7 +1506,7 @@
 伺候也
 指令
 坐贓ヲ以テ論シ贖ヲ聽ス</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-164" class="text-blue-600 hover:underline xref-link">a18-164 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-164" class="text-blue-600 hover:underline xref-link">a18-164 ○正誤</a><span class="errata-text">「同第四號三丁京都裁判所伺ニ途クナトアルハ途ナク」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-049" data-type-base="伺" data-pid="1366807" data-frame="35">
@@ -1721,7 +1729,7 @@
 指令
 改定律令第二百六十一條子ノ婦ヲ强姦スル者
 懲役終身　水野　平左衛門</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-164" class="text-blue-600 hover:underline xref-link">a18-164 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-164" class="text-blue-600 hover:underline xref-link">a18-164 ○正誤</a><span class="errata-text">「同號十六丁愛知縣伺ノ指令ニ律令トアルハ律例ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-056" data-type-base="伺" data-pid="1366807" data-frame="41">
@@ -1878,7 +1886,7 @@
 ス其牙保ヲナス者ハ律ニ依テ収贖スヘシ
 第三條　伺ノ通　但書當省本年二十八號布達ノ通心得
 ヘ</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-190" class="text-blue-600 hover:underline xref-link">a18-190 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-190" class="text-blue-600 hover:underline xref-link">a18-190 ○正誤</a><span class="errata-text">「本年第五號五丁長崎裁判所伺同號七丁滋賀縣伺同號十八丁大分縣伺ノ各指令中ニ本年ト四ヶ所ニアルハ皆七年ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-061" data-type-base="伺" data-pid="1366807" data-frame="45">
@@ -1937,7 +1945,7 @@
 過年日數二年ト百四十五日金數ニ折シ七圓拾九錢貳
 厘ヲ三拾五圓ヨリ扣除シ殘リ貳拾七圓八拾八錢ヲ収
 贖セシム</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-190" class="text-blue-600 hover:underline xref-link">a18-190 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-190" class="text-blue-600 hover:underline xref-link">a18-190 ○正誤</a><span class="errata-text">「本年第五號五丁長崎裁判所伺同號七丁滋賀縣伺同號十八丁大分縣伺ノ各指令中ニ本年ト四ヶ所ニアルハ皆七年ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-063" data-type-base="伺" data-pid="1366807" data-frame="47">
@@ -2094,7 +2102,7 @@
 第六條　盜犯ノ遺棄シタル物品訴出ルヲ官ニ領置スル
 者事主明白スレハ直ニ給與ス若シ一年ノ間盜犯縛ニ
 就カス事主明白セサレハ官沒ス</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-190" class="text-blue-600 hover:underline xref-link">a18-190 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-190" class="text-blue-600 hover:underline xref-link">a18-190 ○正誤</a><span class="errata-text">「本年第五號五丁長崎裁判所伺同號七丁滋賀縣伺同號十八丁大分縣伺ノ各指令中ニ本年ト四ヶ所ニアルハ皆七年ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-066" data-type-base="人事" data-pid="1366807" data-frame="53">
@@ -2606,13 +2614,13 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/64" target="_blank" rel="noopener">原本 コマ64 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">七年第二百十四號十四丁五行鳥取縣伺ニ觀属相姦スル
-トアル觀属ハ親属ノ誤リ
-同第貳百十六號初丁長崎縣伺ニ本省第四拾六號御布告
-トアルハ布達ノ誤リ
-同號十二丁十一行內務省恊議書中行正上トアルハ行政
-上ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="16.html#a16-255" class="text-blue-600 hover:underline xref-link">a16-255 〔鳥取縣伺〕七年十一月廿五日</a>、<a href="16.html#a16-272" class="text-blue-600 hover:underline xref-link">a16-272 〔長崎裁判所伺〕七年十月二十二日</a>、<a href="16.html#a16-276" class="text-blue-600 hover:underline xref-link">a16-276 〔同廳伺〕七年十月二十九日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">七年第二百十四號十四丁五行鳥取縣伺ニ觀属相姦スル
+トアル觀属ハ親属ノ誤リ</span><span class="seg-ref"><a href="16.html#a16-255" class="text-blue-600 hover:underline xref-link">a16-255 〔鳥取縣伺〕七年十一月廿五日</a></span>
+<span class="seg">同第貳百十六號初丁長崎縣伺ニ本省第四拾六號御布告
+トアルハ布達ノ誤リ</span><span class="seg-ref"><a href="16.html#a16-272" class="text-blue-600 hover:underline xref-link">a16-272 〔長崎裁判所伺〕七年十月二十二日</a></span>
+<span class="seg">同號十二丁十一行內務省恊議書中行正上トアルハ行政
+上ノ誤リ</span><span class="seg-ref"><a href="16.html#a16-276" class="text-blue-600 hover:underline xref-link">a16-276 〔同廳伺〕七年十月二十九日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -3035,9 +3043,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/74" target="_blank" rel="noopener">原本 コマ74 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第三號十七丁十一行島根縣伺ノ戀情ニ及シトアル
-ハ反シ同十八丁六行同伺ノ所女トアルハ處女ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a18-045" class="text-blue-600 hover:underline xref-link">a18-045 〔島根縣伺〕七年十一月十日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第三號十七丁十一行島根縣伺ノ戀情ニ及シトアル
+ハ反シ同十八丁六行同伺ノ所女トアルハ處女ノ誤リ</span><span class="seg-ref"><a href="#a18-045" class="text-blue-600 hover:underline xref-link">a18-045 〔島根縣伺〕七年十一月十日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -3788,7 +3796,7 @@
 然哉此段相伺候也
 指令
 伺ノ通併賍シテ加等セス</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-236" class="text-blue-600 hover:underline xref-link">a18-236 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-236" class="text-blue-600 hover:underline xref-link">a18-236 ○正誤</a><span class="errata-text">「本年第十號三丁四行廣島縣伺ニ而已ナラハトアルハ而已ナラス同號四丁三行同縣伺ニ竊盜贓ニ二罪トアルハ竊盜贓ハ二罪」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-125" data-type-base="人事" data-pid="1366807" data-frame="101">
@@ -3856,7 +3864,7 @@
 尾淸太郞等ト同ク論シ二等ヲ減シ
 同上　中村源吉
 但シ以下同上</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-236" class="text-blue-600 hover:underline xref-link">a18-236 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-236" class="text-blue-600 hover:underline xref-link">a18-236 ○正誤</a><span class="errata-text">「同號八丁一行三潴縣伺ノ指令ニ本年トアルハ七年ノ誤リナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-127" data-type-base="伺" data-pid="1366807" data-frame="103">
@@ -4005,7 +4013,7 @@
 ヲ護ルノ巳ムヲ得サルニ出テ始ヨリ殺意アルニ非ル者
 西村善八
 罪ノ問フヘキナシ</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-256" class="text-blue-600 hover:underline xref-link">a18-256 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-256" class="text-blue-600 hover:underline xref-link">a18-256 ○正誤</a><span class="errata-text">「本年第十號十八丁大坂裁判所伺ノ指令ニ死ニ到ストアルハ致スノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-131" data-type-base="伺" data-pid="1366807" data-frame="109">
@@ -4896,11 +4904,11 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/130" target="_blank" rel="noopener">原本 コマ130 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第二號三丁埼玉裁判所伺ノ指令ニ甲第二十號布達
-トアルハ二十一號同第四號三丁京都裁判所伺ニ途クナ
-トアルハ途ナク同號十六丁愛知縣伺ノ指令ニ律令トア
-ルハ律例ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a18-019" class="text-blue-600 hover:underline xref-link">a18-019 〔同所伺〕七年十二月十四日</a>、<a href="#a18-048" class="text-blue-600 hover:underline xref-link">a18-048 〔京都裁判所伺〕 七年十一月十七日</a>、<a href="#a18-055" class="text-blue-600 hover:underline xref-link">a18-055 〔愛知縣伺罪案節錄〕七年十二月十三日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第二號三丁埼玉裁判所伺ノ指令ニ甲第二十號布達
+トアルハ二十一號</span><span class="seg-ref"><a href="#a18-019" class="text-blue-600 hover:underline xref-link">a18-019 〔同所伺〕七年十二月十四日</a></span><span class="seg">同第四號三丁京都裁判所伺ニ途クナ
+トアルハ途ナク</span><span class="seg-ref"><a href="#a18-048" class="text-blue-600 hover:underline xref-link">a18-048 〔京都裁判所伺〕 七年十一月十七日</a></span><span class="seg">同號十六丁愛知縣伺ノ指令ニ律令トア
+ルハ律例ノ誤リ</span><span class="seg-ref"><a href="#a18-055" class="text-blue-600 hover:underline xref-link">a18-055 〔愛知縣伺罪案節錄〕七年十二月十三日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -5450,7 +5458,7 @@
 第二條　兵庫裁判所指令ハ初買取アリテ轉賣者及ヒ賍
 ノ所在知レサルモノヲ云フ後項ノ如ク轉買者現在ス
 レハ例第五十三條ノ通轉償セシム</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-275" class="text-blue-600 hover:underline xref-link">a18-275 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a18-275" class="text-blue-600 hover:underline xref-link">a18-275 ○正誤</a><span class="errata-text">「本年第十四號十丁宮崎縣伺指令ノ第二條ニ初買取トアルハ初買者ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-183" data-type-base="伺" data-pid="1366807" data-frame="145">
@@ -5651,10 +5659,10 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/150" target="_blank" rel="noopener">原本 コマ150 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第五號五丁長崎裁判所伺同號七丁滋賀縣伺同號十
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第五號五丁長崎裁判所伺同號七丁滋賀縣伺同號十
 八丁大分縣伺ノ各指令中ニ本年ト四ヶ所ニアルハ皆七
-年ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a18-060" class="text-blue-600 hover:underline xref-link">a18-060 〔長崎裁判所伺〕七年十一月十二日</a>、<a href="#a18-062" class="text-blue-600 hover:underline xref-link">a18-062 〔滋賀縣伺〕七年十一月十五日</a>、<a href="#a18-065" class="text-blue-600 hover:underline xref-link">a18-065 〔大分縣伺〕七年十一月十七日</a></div></div>
+年ノ誤リ</span><span class="seg-ref"><a href="#a18-060" class="text-blue-600 hover:underline xref-link">a18-060 〔長崎裁判所伺〕七年十一月十二日</a>、<a href="#a18-062" class="text-blue-600 hover:underline xref-link">a18-062 〔滋賀縣伺〕七年十一月十五日</a>、<a href="#a18-065" class="text-blue-600 hover:underline xref-link">a18-065 〔大分縣伺〕七年十一月十七日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -6485,7 +6493,7 @@
 ニ付伺ト一々標題ヲ設ケ伺出ツ可ク候條此旨相達候事
 但シ實際ノ手續口書ヲ以テ伺出ル分ハ民刑ヲ記別ス
 ルノ外條目等ハ適宜ニ致シ苦シカヲス候事</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="19.html#a19-018" class="text-blue-600 hover:underline xref-link">a19-018 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="19.html#a19-018" class="text-blue-600 hover:underline xref-link">a19-018 ○正誤</a><span class="errata-text">「本年第十七號初丁第二號達書各府廳ヘトアルハ府縣ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a18-222" data-type-base="伺" data-pid="1366807" data-frame="171">
@@ -6883,11 +6891,11 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/180" target="_blank" rel="noopener">原本 コマ180 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第十號三丁四行廣島縣伺ニ而已ナラハトアルハ而
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第十號三丁四行廣島縣伺ニ而已ナラハトアルハ而
 已ナラス同號四丁三行同縣伺ニ竊盜贓ニ二罪トアルハ
-竊盜贓ハ二罪同號八丁一行三潴縣伺ノ指令ニ本年トア
-ルハ七年ノ誤リナリ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a18-124" class="text-blue-600 hover:underline xref-link">a18-124 〔同縣伺〕七年十二月廿二日</a>、<a href="#a18-126" class="text-blue-600 hover:underline xref-link">a18-126 〔三潴縣伺〕七年十一月廿四日</a></div></div>
+竊盜贓ハ二罪</span><span class="seg-ref"><a href="#a18-124" class="text-blue-600 hover:underline xref-link">a18-124 〔同縣伺〕七年十二月廿二日</a></span><span class="seg">同號八丁一行三潴縣伺ノ指令ニ本年トア
+ルハ七年ノ誤リナリ</span><span class="seg-ref"><a href="#a18-126" class="text-blue-600 hover:underline xref-link">a18-126 〔三潴縣伺〕七年十一月廿四日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -7375,9 +7383,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/190" target="_blank" rel="noopener">原本 コマ190 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第十號十八丁大坂裁判所伺ノ指令ニ死ニ到ストア
-ルハ致スノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a18-130" class="text-blue-600 hover:underline xref-link">a18-130 〔大坂裁判所伺〕七年十月十九日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第十號十八丁大坂裁判所伺ノ指令ニ死ニ到ストア
+ルハ致スノ誤リ</span><span class="seg-ref"><a href="#a18-130" class="text-blue-600 hover:underline xref-link">a18-130 〔大坂裁判所伺〕七年十月十九日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -7841,9 +7849,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366807/1/200" target="_blank" rel="noopener">原本 コマ200 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第十四號十丁宮崎縣伺指令ノ第二條ニ初買取トア
-ルハ初買者ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a18-182" class="text-blue-600 hover:underline xref-link">a18-182 〔宮崎縣伺〕七年十一月二日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第十四號十丁宮崎縣伺指令ノ第二條ニ初買取トア
+ルハ初買者ノ誤リ</span><span class="seg-ref"><a href="#a18-182" class="text-blue-600 hover:underline xref-link">a18-182 〔宮崎縣伺〕七年十一月二日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -8401,6 +8409,6 @@ revealHashTarget();
 addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=83c69186" defer></script>
+<script src="../proof.js?v=8e2dc057" defer></script>
 </body>
 </html>

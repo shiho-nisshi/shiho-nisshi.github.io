@@ -41,8 +41,16 @@
   }
   .xref-caption { color: #6b7280; }
   .xref-list { margin: .2em 0 0; padding-left: 1.5em; list-style: disc; }
+  /* 正誤記事の訂正1件（seg）の後ろに置く、訂正対象の記事へのリンク。本文の文字列ではないので、
+     校正フォーム（proof.js）は .seg-ref を読まない */
+  .seg-ref { font-size: .8rem; margin: 0 .3em; padding: 0 .5em; border: 1px solid #e5e7eb; border-radius: 9999px; }
+  .seg-ref::before { content: "→ "; color: #6b7280; }
+  .errata-text { color: #4b5563; }
 
   /* 同名の人物が出てくる記事のある氏名（クリックで日付の並びを開く） */
+  /* 正誤による訂正のある文字（title に訂正を出す）と、脱字の位置 */
+  .ed { text-decoration: underline dotted #d97706; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .ed-supplied::after { content: "‸"; color: #d97706; font-weight: bold; }
   .pn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
         text-decoration: underline dotted #9ca3af; text-underline-offset: 3px; }
   .pn:hover, .pn[aria-expanded="true"] { color: #2563eb; text-decoration-color: #2563eb; }
@@ -476,7 +484,7 @@
 ノ裁判ニ服セス上申致スト雖モ事不條理ニ歸スルヲ以
 テ前同斷ノ裁判ニ及フ所尙不服申募受書不差出科雜犯
 律違令重ニ問ヒ懲役四十日申付候事</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="15.html#a15-246" class="text-blue-600 hover:underline xref-link">a15-246 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="15.html#a15-246" class="text-blue-600 hover:underline xref-link">a15-246 ○正誤</a><span class="errata-text">「本年第百二十一號十三葉ニ槪載セシ進退伺ノ部ニ愿郞ハ事ニ害アラサル者無罪トアル無罪ハ免罪ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a11-014" data-type-base="article" data-pid="1366800" data-frame="9">
@@ -542,7 +550,7 @@
 等ノ節ハ
 其傭工錢些少ニテ食費ヲ償兼候節ト雖モ日給與ヘ其食
 費ニ足ラサル分ハ官費トナシ可然哉
-婦女軟弱ニシテ雇工錢ノ微少ナルヲ以テ食費タヒ償兼
+婦女軟弱ニシテ雇工錢ノ微少ナルヲ以テ<span class="ed" title="正誤（a11-060）: 「食費タモ」の誤り">食費タヒ</span>償兼
 候共其一等ニ進ム者ハ日當ヲ給シ可然哉
 懲役一年ノ囚人七十日ノ加役ニ處スルトキハ其加役ノ日
 數ハ役表何等ニ當テ使役可仕哉其他加役ノ日數ニヨリ
@@ -554,7 +562,7 @@
 第四條　加役ノ日數百日以下ハ第五等ノ役ニ服セシ
 譬ハ懲役一年ノ囚第三等ニ進ム者加役七十日ニ處ス
 ル時ハ七十日間五等ノ役ニ服シ限滿テ又三等ニ復ス</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a11-060" class="text-blue-600 hover:underline xref-link">a11-060 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a11-060" class="text-blue-600 hover:underline xref-link">a11-060 ○正誤</a><span class="errata-text">「第百二十一號十七葉山形縣伺ニ食費タヒトアルハ食費タモノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a11-016" data-type-base="伺" data-pid="1366800" data-frame="11">
@@ -1835,9 +1843,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366800/1/42" target="_blank" rel="noopener">原本 コマ42 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">第百二十一號十七葉山形縣伺ニ食費タヒトアルハ食費
-タモノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a11-015" class="text-blue-600 hover:underline xref-link">a11-015 〔山形縣伺〕七年六月十五日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">第百二十一號十七葉山形縣伺ニ食費タヒトアルハ食費
+タモノ誤リ</span><span class="seg-ref"><a href="#a11-015" class="text-blue-600 hover:underline xref-link">a11-015 〔山形縣伺〕七年六月十五日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -2242,7 +2250,7 @@
 於テ處斷ス可シ
 判任以下犯罪ノ事件院省使府縣又ハ勅奏官或ハ華族
 ニ連及スル者ハ司法省裁判所ニ於テ處斷ス可キ事</div>
-    
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-181" class="text-blue-600 hover:underline xref-link">a13-181 ○正誤</a><span class="errata-text">「本年甲第十二號達書本十六號見合年第百二以後勅奏官或ハ華族ニ連及セサル判任官以下ノ待罪書ヲ該官遞附ニ差錯セシヨリ遂ニ又誤テ所々ニ略記編纂セシナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a11-074" data-type-base="布達" data-pid="1366800" data-frame="53">
@@ -2417,8 +2425,8 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366800/1/55" target="_blank" rel="noopener">原本 コマ55 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">〔滋賀縣伺〕七年六月十五日</div>
-    <div class="item-body text-base leading-relaxed">官吏郵使規則ニ違ヒ通貨ヲ封入スル公翰ニ誤テ金子在
-中ノ旨表書ニ記載セス遞送スル者亦郵使罰則ニ照シ罰
+    <div class="item-body text-base leading-relaxed">官吏<span class="ed" title="正誤（a11-126）: 「郵便」の誤り">郵使</span>規則ニ違ヒ通貨ヲ封入スル公翰ニ誤テ金子在
+中ノ旨表書ニ記載セス遞送スル者亦<span class="ed" title="正誤（a11-126）: 「郵便」の誤り">郵使</span>罰則ニ照シ罰
 金ヲ科シ候哉又ハ律例ニ照シ違式ノ輕ニ擬シ可然哉
 官吏官物ヲ授受ノ際誤テ無印紙ノ証書ヲ受取置ク者ハ
 違式ノ輕重ニ擬シ因テ官ニ損失ヲ生スルトキハ出納有違
@@ -2454,7 +2462,7 @@
 ハ他人ニ實印ヲ預ケルノ類ニアラス無罪　但書伺ノ
 通
 第五條　伺ノ通</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a11-126" class="text-blue-600 hover:underline xref-link">a11-126 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a11-126" class="text-blue-600 hover:underline xref-link">a11-126 ○正誤</a><span class="errata-text">「第百二十六號七葉滋賀縣伺中兩所ニ郵使トアルハ郵便ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a11-083" data-type-base="伺" data-pid="1366800" data-frame="57">
@@ -3587,9 +3595,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366800/1/82" target="_blank" rel="noopener">原本 コマ82 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">第百二十六號七葉滋賀縣伺中兩所ニ郵使トアルハ郵便
-ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a11-082" class="text-blue-600 hover:underline xref-link">a11-082 〔滋賀縣伺〕七年六月十五日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">第百二十六號七葉滋賀縣伺中兩所ニ郵使トアルハ郵便
+ノ誤リ</span><span class="seg-ref"><a href="#a11-082" class="text-blue-600 hover:underline xref-link">a11-082 〔滋賀縣伺〕七年六月十五日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -3801,8 +3809,8 @@
 今各名別紙ニ爲差出候樣致シ度仍テ別紙御布告案
 添此段相伺候也
 御指令
-何ノ趣聞届第九十二號ノ通相達候事</div>
-    
+<span class="ed" title="正誤（a11-172）: 「伺ノ趣」の誤り">何ノ趣</span>聞届第九十二號ノ通相達候事</div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a11-172" class="text-blue-600 hover:underline xref-link">a11-172 ○正誤</a><span class="errata-text">「第百二十九號第九葉何ノ趣トアルハ伺ノ趣ヲ誤ルナリ」</span></div></div>
   </div>
 </section>
 </div>
@@ -3833,7 +3841,7 @@
 裁判致シ候テ可然哉相伺候也
 指令
 證據明瞭ナル者ハ採上ケ裁判可及事</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a11-172" class="text-blue-600 hover:underline xref-link">a11-172 ○正誤</a></div></div>
+    
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a11-137" data-type-base="伺" data-pid="1366800" data-frame="87">
@@ -4857,8 +4865,8 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366800/1/112" target="_blank" rel="noopener">原本 コマ112 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">第百二十九號第九葉何ノ趣トアルハ伺ノ趣ヲ誤ルナリ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a11-136" class="text-blue-600 hover:underline xref-link">a11-136 〔愛知縣伺〕七年六月二十七日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">第百二十九號第九葉何ノ趣トアルハ伺ノ趣ヲ誤ルナリ</span><span class="seg-ref"><a href="#a11-135" class="text-blue-600 hover:underline xref-link">a11-135 〔伺書〕七年七月八日</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -5608,8 +5616,8 @@
 男一人女一人　除族男一人　呵責男六十人　牢死男一
 人　病囚男八十七人女一人　未决囚男四百七十六人女
 十一人　刑限內死男十人　罰金男百五十七人　同金高
-二百二十六圓七十五錢</div>
-    
+二百二十六圓七十五錢<span class="ed ed-supplied" title="正誤（a12-090）: 「贖金六百六十六圓七十五錢」が抜けている"></span></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="12.html#a12-090" class="text-blue-600 hover:underline xref-link">a12-090 ○正誤</a><span class="errata-text">「第百三十三號ニ載スル東京裁判所行刑表中贖金六百六十六圓七十五錢ノ十二字ヲ脫ス」</span></div></div>
   </div>
 </section>
 </div>
@@ -5749,6 +5757,6 @@ revealHashTarget();
 addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=83c69186" defer></script>
+<script src="../proof.js?v=8e2dc057" defer></script>
 </body>
 </html>

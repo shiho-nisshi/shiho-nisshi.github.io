@@ -41,8 +41,16 @@
   }
   .xref-caption { color: #6b7280; }
   .xref-list { margin: .2em 0 0; padding-left: 1.5em; list-style: disc; }
+  /* 正誤記事の訂正1件（seg）の後ろに置く、訂正対象の記事へのリンク。本文の文字列ではないので、
+     校正フォーム（proof.js）は .seg-ref を読まない */
+  .seg-ref { font-size: .8rem; margin: 0 .3em; padding: 0 .5em; border: 1px solid #e5e7eb; border-radius: 9999px; }
+  .seg-ref::before { content: "→ "; color: #6b7280; }
+  .errata-text { color: #4b5563; }
 
   /* 同名の人物が出てくる記事のある氏名（クリックで日付の並びを開く） */
+  /* 正誤による訂正のある文字（title に訂正を出す）と、脱字の位置 */
+  .ed { text-decoration: underline dotted #d97706; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .ed-supplied::after { content: "‸"; color: #d97706; font-weight: bold; }
   .pn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
         text-decoration: underline dotted #9ca3af; text-underline-offset: 3px; }
   .pn:hover, .pn[aria-expanded="true"] { color: #2563eb; text-decoration-color: #2563eb; }
@@ -810,7 +818,7 @@
 指令
 名例律罪ヲ犯シ事未タ発覺セズシテ出首シ賍
 ヲ選納スル者免罪</div>
-    
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a01-045" class="text-blue-600 hover:underline xref-link">a01-045 ○正誤</a><span class="errata-text">「第三號市村爲隆儀ニ付和歌山縣伺ノ別紙節錄爲隆奉職中事務錯雜其任ニ難堪ニ付免職申付候得共奉職中取扱向訊問ニ可及ケ條有之他出留申付置候處官金私借ノ廉自首致シ候儀ニ有之免職ノ廉ト自首ノ廉トハ全ク別事ニ候得共錯雜ノ廉々取調行詰候得ハ私借ノ廉發覺可致ハ當然ニ付自首致候儀ト存シ律ニ所謂人ノ官ニ陳告セント欲スル事ヲ知テ自首スル者ニ準シ相伺候」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a01-019" data-type-base="伺" data-pid="1366790" data-frame="28">
@@ -1725,7 +1733,7 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366790/1/59" target="_blank" rel="noopener">原本 コマ59 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">第三號市村爲隆儀ニ付和歌山縣伺ノ
+    <div class="item-body text-base leading-relaxed"><span class="seg">第三號市村爲隆儀ニ付和歌山縣伺ノ
 別紙節錄
 爲隆奉職中事務錯雜其任ニ難堪ニ付免職申付
 候得共奉職中取扱向訊問ニ可及ケ條有之他出
@@ -1734,7 +1742,7 @@
 錯雜ノ廉々取調行詰候得ハ私借ノ廉發覺可致
 ハ當然ニ付自首致候儀ト存シ律ニ所謂人ノ官
 ニ陳告セント欲スル事ヲ知テ自首スル者ニ準
-シ相伺候</div>
+シ相伺候</span><span class="seg-ref"><a href="#a01-018" class="text-blue-600 hover:underline xref-link">a01-018 ○和歌山縣伺</a></span></div>
     
   </div>
 </section>
@@ -11028,6 +11036,6 @@ revealHashTarget();
 addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=83c69186" defer></script>
+<script src="../proof.js?v=8e2dc057" defer></script>
 </body>
 </html>

@@ -41,8 +41,16 @@
   }
   .xref-caption { color: #6b7280; }
   .xref-list { margin: .2em 0 0; padding-left: 1.5em; list-style: disc; }
+  /* 正誤記事の訂正1件（seg）の後ろに置く、訂正対象の記事へのリンク。本文の文字列ではないので、
+     校正フォーム（proof.js）は .seg-ref を読まない */
+  .seg-ref { font-size: .8rem; margin: 0 .3em; padding: 0 .5em; border: 1px solid #e5e7eb; border-radius: 9999px; }
+  .seg-ref::before { content: "→ "; color: #6b7280; }
+  .errata-text { color: #4b5563; }
 
   /* 同名の人物が出てくる記事のある氏名（クリックで日付の並びを開く） */
+  /* 正誤による訂正のある文字（title に訂正を出す）と、脱字の位置 */
+  .ed { text-decoration: underline dotted #d97706; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .ed-supplied::after { content: "‸"; color: #d97706; font-weight: bold; }
   .pn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
         text-decoration: underline dotted #9ca3af; text-underline-offset: 3px; }
   .pn:hover, .pn[aria-expanded="true"] { color: #2563eb; text-decoration-color: #2563eb; }
@@ -622,9 +630,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366808/1/12" target="_blank" rel="noopener">原本 コマ12 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第十七號初丁第二號達書各府廳ヘトアルハ府縣ノ
-誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="18.html#a18-221" class="text-blue-600 hover:underline xref-link">a18-221 〔第二號各裁判所各府廳ヘ達書〕</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第十七號初丁第二號達書各府廳ヘトアルハ府縣ノ
+誤リ</span><span class="seg-ref"><a href="18.html#a18-221" class="text-blue-600 hover:underline xref-link">a18-221 〔第二號各裁判所各府廳ヘ達書〕</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -3729,7 +3737,7 @@
     </div>
     <div class="font-semibold text-base mb-1"></div>
     <div class="item-body text-base leading-relaxed"><table class="jinji"><tr><td>補十三等出仕</td><td></td><td>管原龍吉</td></tr><tr><td>補十五等出仕</td><td>開拓史生</td><td>越智一朔</td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">小澤有鄰</button></td></tr><tr><td>同</td><td></td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">松平奮武</button></td></tr></table></div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="20.html#a20-040" class="text-blue-600 hover:underline xref-link">a20-040 ○正誤</a></div></div><template class="pn-data" data-name="小澤有鄰"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治8年2月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a21-124" href="21.html#a21-124">明治8年5月7日</a></div></template><template class="pn-data" data-name="松平奮武"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治8年2月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a21-124" href="21.html#a21-124">明治8年5月7日</a></div></template>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="20.html#a20-040" class="text-blue-600 hover:underline xref-link">a20-040 ○正誤</a><span class="errata-text">「本年第二十九號末丁ニ補十五等出仕開拓史生越智一朔トアルハ補十三等出仕ニシテ其二月廿日分中ニ載錄セシモ同廿五日ノ部ニ記入スルノ誤リナリ」</span></div></div><template class="pn-data" data-name="小澤有鄰"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治8年2月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a21-124" href="21.html#a21-124">明治8年5月7日</a></div></template><template class="pn-data" data-name="松平奮武"><div class="pn-caption">司法省日誌（同名の人物）</div><div><span class="pn-self">明治8年2月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a21-124" href="21.html#a21-124">明治8年5月7日</a></div></template>
   </div>
 </section>
 </div></div>
@@ -5795,7 +5803,7 @@
 乙　戶主及其妻子等舉家死亡シ財產退轉トナリ一旦斷
 絶シタレトモ其後家跡ト家祿トヲ繼襲シタル者〔前指令
 ノ意〕</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a19-280" class="text-blue-600 hover:underline xref-link">a19-280 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a19-280" class="text-blue-600 hover:underline xref-link">a19-280 ○正誤</a><span class="errata-text">「本年第三十五號四丁十行小田縣伺中當戶主善右衛門トアルハ喜右衞門ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a19-193" data-type-base="article" data-pid="1366808" data-frame="145">
@@ -8191,9 +8199,9 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366808/1/202" target="_blank" rel="noopener">原本 コマ202 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">本年第三十五號四丁十行小田縣伺中當戶主善右衛門ト
-アルハ喜右衞門ノ誤リ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a19-192" class="text-blue-600 hover:underline xref-link">a19-192 〔小田縣伺〕七年九月</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">本年第三十五號四丁十行小田縣伺中當戶主善右衛門ト
+アルハ喜右衞門ノ誤リ</span><span class="seg-ref"><a href="#a19-192" class="text-blue-600 hover:underline xref-link">a19-192 〔小田縣伺〕七年九月</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -9129,6 +9137,6 @@ revealHashTarget();
 addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=83c69186" defer></script>
+<script src="../proof.js?v=8e2dc057" defer></script>
 </body>
 </html>

@@ -41,8 +41,16 @@
   }
   .xref-caption { color: #6b7280; }
   .xref-list { margin: .2em 0 0; padding-left: 1.5em; list-style: disc; }
+  /* 正誤記事の訂正1件（seg）の後ろに置く、訂正対象の記事へのリンク。本文の文字列ではないので、
+     校正フォーム（proof.js）は .seg-ref を読まない */
+  .seg-ref { font-size: .8rem; margin: 0 .3em; padding: 0 .5em; border: 1px solid #e5e7eb; border-radius: 9999px; }
+  .seg-ref::before { content: "→ "; color: #6b7280; }
+  .errata-text { color: #4b5563; }
 
   /* 同名の人物が出てくる記事のある氏名（クリックで日付の並びを開く） */
+  /* 正誤による訂正のある文字（title に訂正を出す）と、脱字の位置 */
+  .ed { text-decoration: underline dotted #d97706; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  .ed-supplied::after { content: "‸"; color: #d97706; font-weight: bold; }
   .pn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
         text-decoration: underline dotted #9ca3af; text-underline-offset: 3px; }
   .pn:hover, .pn[aria-expanded="true"] { color: #2563eb; text-decoration-color: #2563eb; }
@@ -724,12 +732,12 @@
     <div class="item-body text-base leading-relaxed">司法省裁判所ニ於テ東京本八丁堀海老塚嘉兵衛ヨリ久
 保喜太郞ヘ掛ル預ケ金爭論控訴一件裁許アレトモ其事多
 端ニ付記載セス</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a12-090" class="text-blue-600 hover:underline xref-link">a12-090 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a12-090" class="text-blue-600 hover:underline xref-link">a12-090 ○正誤</a><span class="errata-text">「第百三十五號八葉ニ〇八月七日ト揭載セシハ八月九日ノ誤リ」</span></div></div>
   </div>
 </section>
 </div>
 <div class="card-dategroup filter-group">
-<h3 class="card-dategroup-head">○八月七日</h3>
+<h3 class="card-dategroup-head">○<span class="ed" title="正誤（a12-090）: 「八月九日」の誤り">八月七日</span></h3>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a12-022" data-type-base="伺" data-pid="1366801" data-frame="16">
   <div class="p-4">
     <div class="flex flex-wrap items-center gap-2 text-sm mb-2 pb-2 border-b border-dashed border-gray-200">
@@ -746,7 +754,7 @@
 牛加等罪モ亦贖金ニ處シ候テ宜敷哉相伺候也
 指令
 伺ノ通</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a12-090" class="text-blue-600 hover:underline xref-link">a12-090 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="#a12-090" class="text-blue-600 hover:underline xref-link">a12-090 ○正誤</a><span class="errata-text">「第百三十五號八葉ニ〇八月七日ト揭載セシハ八月九日ノ誤リ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a12-023" data-type-base="布達" data-pid="1366801" data-frame="16">
@@ -2417,11 +2425,11 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366801/1/52" target="_blank" rel="noopener">原本 コマ52 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">第百三十五號八葉ニ〇八月七日ト揭載セシハ八月九日
-ノ誤リ
-第百三十三號ニ載スル東京裁判所行刑表中　贖金六百
-六十六圓七十五錢ノ十二字ヲ脫ス</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="#a12-021" class="text-blue-600 hover:underline xref-link">a12-021 ○</a>、<a href="#a12-022" class="text-blue-600 hover:underline xref-link">a12-022 〔岐阜縣伺〕 七年七月十四日</a></div></div>
+    <div class="item-body text-base leading-relaxed"><span class="seg">第百三十五號八葉ニ〇八月七日ト揭載セシハ八月九日
+ノ誤リ</span><span class="seg-ref"><a href="#a12-021" class="text-blue-600 hover:underline xref-link">a12-021 ○</a>、<a href="#a12-022" class="text-blue-600 hover:underline xref-link">a12-022 〔岐阜縣伺〕 七年七月十四日</a></span>
+<span class="seg">第百三十三號ニ載スル東京裁判所行刑表中　贖金六百
+六十六圓七十五錢ノ十二字ヲ脫ス</span><span class="seg-ref"><a href="11.html#a11-198" class="text-blue-600 hover:underline xref-link">a11-198 〔同所同月行刑表〕</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -3660,13 +3668,13 @@
     </div>
     <div class="font-semibold text-base mb-1">〔達書〕</div>
     <div class="item-body text-base leading-relaxed"><table class="jinji"><tr><td></td><td>權大判事</td><td>河野敏廉</td></tr><tr><td colspan="3">今般函館港ニ於テ獨逸國領事ヲ殺害致候秋田縣士族田
-崎秀延儀ヲ吟味ノ爲メ同港ヘ出張被仰付候ニ付テハ右
+崎秀延秀親儀ヲ吟味ノ爲メ同港ヘ出張被仰付候ニ付テハ右
 顚末精細取調濟ノ上ハ書類取纏メ出京ノ上斷刑相伺可
 申尤モ右處刑申渡丈ケノ儀ハ伺濟ノ上函館裁判所長井
 上權少判事取計候樣兼テ打合置可申候事</td></tr><tr><td></td><td>中解部</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">香坂昌邦</button></td></tr><tr><td colspan="3">臨時御用ニ付至急函館表出張申付候事
 但御用ノ儀ハ河野權大判事ヘ可承合事</td></tr><tr><td></td><td>大撿事</td><td>岸良兼養</td></tr><tr><td colspan="3">臨時御用ニ付至急函館表出張被仰付候事</td></tr><tr><td></td><td>八等出仕</td><td><button type="button" class="pn" aria-expanded="false" title="同名の人物が出てくる記事">月形潔</button></td></tr><tr><td colspan="3">臨時御用ニ付至急函館表出張申付候事
 但御用ノ儀ハ岸良大撿事ヘ可承合事</td></tr></table></div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-064" class="text-blue-600 hover:underline xref-link">a13-064 ○正誤</a></div></div><div class="xref"><span class="xref-caption">人名アーカイブス（同名の人物）:</span><ul class="xref-list"><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0177" class="text-blue-600 hover:underline xref-link">香坂昌邦　明治十二年明治天皇御下命「人物写真帖」</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0596" class="text-blue-600 hover:underline xref-link">岸良兼養　明治十二年明治天皇御下命「人物写真帖」</a></li></ul></div><template class="pn-data" data-name="香坂昌邦"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a06-090" href="06.html#a06-090">明治7年2月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a09-307" href="09.html#a09-307">明治7年5月30日</a>、<span class="pn-self">明治7年8月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a16-244" href="16.html#a16-244">明治7年12月27日</a>、<a class="text-blue-600 hover:underline xref-link" title="a21-254" href="21.html#a21-254">明治8年9月18日</a>、<a class="text-blue-600 hover:underline xref-link" title="a25-196" href="25.html#a25-196">明治9年4月18日</a></div></template><template class="pn-data" data-name="月形潔"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a06-159" href="06.html#a06-159">明治7年2月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a06-170" href="06.html#a06-170">明治7年2月12日</a>、<span class="pn-self">明治7年8月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-045" href="14.html#a14-045">明治7年10月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-143" href="14.html#a14-143">明治7年10月7日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-033" href="22.html#a22-033">明治8年10月24日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-166" href="22.html#a22-166">明治8年12月4日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-323" href="22.html#a22-323">明治8年12月27日</a>、<a class="text-blue-600 hover:underline xref-link" title="a24-183" href="24.html#a24-183">明治9年2月27日</a></div></template>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-064" class="text-blue-600 hover:underline xref-link">a13-064 ○正誤</a><span class="errata-text">「第百四十一號中達書ニ田崎秀延トアルハ秀親ノ誤リ」</span></div></div><div class="xref"><span class="xref-caption">人名アーカイブス（同名の人物）:</span><ul class="xref-list"><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0177" class="text-blue-600 hover:underline xref-link">香坂昌邦　明治十二年明治天皇御下命「人物写真帖」</a></li><li><a href="https://person-archive.github.io/docs/BB11451578.html#BB11451578-0596" class="text-blue-600 hover:underline xref-link">岸良兼養　明治十二年明治天皇御下命「人物写真帖」</a></li></ul></div><template class="pn-data" data-name="香坂昌邦"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a06-090" href="06.html#a06-090">明治7年2月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a09-307" href="09.html#a09-307">明治7年5月30日</a>、<span class="pn-self">明治7年8月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a16-244" href="16.html#a16-244">明治7年12月27日</a>、<a class="text-blue-600 hover:underline xref-link" title="a21-254" href="21.html#a21-254">明治8年9月18日</a>、<a class="text-blue-600 hover:underline xref-link" title="a25-196" href="25.html#a25-196">明治9年4月18日</a></div></template><template class="pn-data" data-name="月形潔"><div class="pn-caption">司法省日誌（同名の人物）</div><div><a class="text-blue-600 hover:underline xref-link" title="a06-159" href="06.html#a06-159">明治7年2月12日</a>、<a class="text-blue-600 hover:underline xref-link" title="a06-170" href="06.html#a06-170">明治7年2月12日</a>、<span class="pn-self">明治7年8月20日</span>、<a class="text-blue-600 hover:underline xref-link" title="a14-045" href="14.html#a14-045">明治7年10月5日</a>、<a class="text-blue-600 hover:underline xref-link" title="a14-143" href="14.html#a14-143">明治7年10月7日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-033" href="22.html#a22-033">明治8年10月24日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-166" href="22.html#a22-166">明治8年12月4日</a>、<a class="text-blue-600 hover:underline xref-link" title="a22-323" href="22.html#a22-323">明治8年12月27日</a>、<a class="text-blue-600 hover:underline xref-link" title="a24-183" href="24.html#a24-183">明治9年2月27日</a></div></template>
   </div>
 </section>
 </div></div>
@@ -4567,7 +4575,7 @@
     <div class="item-body text-base leading-relaxed">ノ通相伺御指令
 ノ趣モ有之候處本省日誌第百十二號及ヒ同百二十號盜
 犯棄品ノ儀ニ付千葉裁判所伺御指令ニハ得遺失物例ニ
-ハ依ラス主アレハ全ク主ニ給シナ主キ井ハ官ニ沒スト
+ハ依ラス主アレハ全ク主ニ給シ<span class="ed" title="正誤（a13-031）: 「主ナキ」の誤り">ナ主キ</span>井ハ官ニ沒スト
 有之前文當廳伺ノ内第四五條ノ如キハ稍同樣ノ旨趣ニ
 有之候處御指令大ニ抵梧アルヤニ相覺何レヲ援引處分
 スヘキ乎相伺候也
@@ -4575,7 +4583,7 @@
 第四五條主アレハ全ク主ニ給シ主ナキ中ハ官ニ領置シ
 本犯捕獲ノ後處分スト攺正ス
 ナ</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-031" class="text-blue-600 hover:underline xref-link">a13-031 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-031" class="text-blue-600 hover:underline xref-link">a13-031 ○正誤</a><span class="errata-text">「第百四十四號三葉東京裁判所伺主ニ給シノ下ナ主キトアルハ主ナキナリ」</span></div></div>
   </div>
 </section>
 </div>
@@ -4872,14 +4880,14 @@
 之上ハ後日出訴候得ハ取上裁判可致筋ニ可有之哉此節
 ノ訴狀寫幷最前ノ濟口書寫之ス 畧 相添相伺候也
 指令
-原告人江武兵衛於テ規則ノ通訴訟入費ヲ受取ル可キ心
+<span class="ed" title="正誤（a13-031）: 「原告入江」の誤り">原告人江</span>武兵衛於テ規則ノ通訴訟入費ヲ受取ル可キ心
 底ナラハ其節入費算計方不分明ノ廉アリテ尋出タル事
 ナレハ官ノ差圖之レアル迄解訟延引スルカ又ハ不分明
 ノ分ハ追テ相分次第可受取旨濟口証文中ニ記載致ス可
 キ處其義モナクシテ相對示談ヲナシタル上ハ最前尋出
 タル心底ハ自ラ抛棄シテ濟口証文ノ通熟談承諾致シタ
 ル筋ニ付今日ニ至リ訴出ル共不及受理事</div>
-    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-031" class="text-blue-600 hover:underline xref-link">a13-031 ○正誤</a></div></div>
+    <div class="xref"><div><span class="xref-caption">正誤:</span> <a href="13.html#a13-031" class="text-blue-600 hover:underline xref-link">a13-031 ○正誤</a><span class="errata-text">「同號十八葉大分縣伺ノ指令ニ原告人江トアルハ原告入江ノ誤リナリ」</span></div></div>
   </div>
 </section>
 <section class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4" id="a12-180" data-type-base="伺" data-pid="1366801" data-frame="111">
@@ -4934,10 +4942,10 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366801/1/112" target="_blank" rel="noopener">原本 コマ112 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">○正誤</div>
-    <div class="item-body text-base leading-relaxed">昨六年第六十五號十三葉京都裁判所伺ノ末段ニ二年以
+    <div class="item-body text-base leading-relaxed"><span class="seg">昨六年第六十五號十三葉京都裁判所伺ノ末段ニ二年以
 外ニ復歸シト記載セシハ伺原書ニ二年以內トアリシヲ
-偶マ對校ニ失セシナリ</div>
-    <div class="xref"><div><span class="xref-caption">訂正対象:</span> <a href="04.html#a04-270" class="text-blue-600 hover:underline xref-link">a04-270 ○京都裁判所伺</a></div></div>
+偶マ對校ニ失セシナリ</span><span class="seg-ref"><a href="04.html#a04-270" class="text-blue-600 hover:underline xref-link">a04-270 ○京都裁判所伺</a></span></div>
+    
   </div>
 </section>
 </div></div>
@@ -5044,6 +5052,6 @@ revealHashTarget();
 addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=83c69186" defer></script>
+<script src="../proof.js?v=8e2dc057" defer></script>
 </body>
 </html>
