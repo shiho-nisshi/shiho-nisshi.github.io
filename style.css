@@ -274,3 +274,12 @@
 }
 
 .article-source:hover { text-decoration: underline; }
+
+/* 表示の切り替え（検索結果の右上。オンのときは青地に ✓。巻ページ・法律新聞と同じ） */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+.toolbar[hidden] { display: none; }
+.tool { font: inherit; font-size: .8125rem; padding: 4px 12px; color: #374151; background: #fff; border: 1px solid #e5e7eb;
+        border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); cursor: pointer; }
+.tool:hover { background: #f3f4f6; }
+.tool[aria-pressed=true] { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.tool[aria-pressed=true]::before { content: "✓ "; }

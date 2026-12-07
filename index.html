@@ -20,7 +20,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<script src="search/search.js?v=5186a4c2"></script>
+<script src="search/search.js?v=7ad61df5"></script>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen font-sans">
 
@@ -39,6 +39,8 @@
 
   <!-- 全文検索（law-platform 議事録の一覧と同じく、巻一覧の上に置き、検索中だけ巻一覧を隠す） -->
   <div id="searchRoot" class="mb-8"></div>
+  <!-- 検索結果の「新字体で表示」（jitai.js。巻ページと同じ）。下のスクリプトが検索結果の上に移し、検索している間だけ出す -->
+  <div class="toolbar" id="resultTools" role="toolbar" aria-label="表示の設定" hidden><button type="button" class="tool" data-action="normalize" data-root="#searchRoot .search-results" data-table="kanji.json?v=da78e22c" aria-pressed="false">新字体で表示</button></div>
 
   <div id="browse">
   <p class="mb-4 text-sm text-gray-500">全26巻（うち25巻・記事7136件を収録・閲覧可能）</p>
@@ -92,12 +94,14 @@
 </div>
 <script>
 // 全文検索（search/ の静的索引をブラウザ側で検索する。search_index.py が生成）。
-// Enter・検索ボタンで検索し、検索中は巻一覧を隠す。欄を空にすると巻一覧に戻る
+// Enter・検索ボタンで検索し、検索中は巻一覧を隠し、検索結果の上に「新字体で表示」を出す。欄を空にすると巻一覧に戻る
 const browse = document.getElementById('browse');
+const resultTools = document.getElementById('resultTools');
 const search = Search.mount(document.getElementById('searchRoot'), {
   base: 'search/', hashKey: 'search', groupLabel: '巻',
-  onChange: searching => { browse.hidden = searching; },
+  onChange: searching => { browse.hidden = searching; resultTools.hidden = !searching; },
 });
+document.querySelector('#searchRoot .search-results').before(resultTools);
 
 // 検索結果から記事を開いて戻ってきたとき、結果一覧のスクロール位置を戻す
 // （結果は戻った後に描き直すので、ブラウザ任せだと先頭に戻ってしまう）
@@ -119,5 +123,6 @@ if (search.restoreFromHash() && savedY) {
   }
 }
 </script>
+<script src="jitai.js?v=711726d2" defer></script>
 </body>
 </html>

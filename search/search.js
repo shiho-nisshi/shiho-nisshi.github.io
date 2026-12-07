@@ -6,6 +6,8 @@
  * 人名アーカイブスはサイト直下の search.js）。
  * 正本は 近世近代人名アーカイブス/program/search.js なので、
  * 直すときは正本を直してから各サイトの build.py を実行し直すこと。
+ * law-platform の法律新聞（Dropbox/law-platform/shinbun）も、program/assets/search.js にこのファイルをそのまま写して使っている
+ * （索引は shinbun_search.cs が同じ形式で作る）。正本を直したら、そこにも写して法律新聞を変換し直すこと。
  *
  * 使い方（全文検索の検索欄。司法省日誌の索引ページ）:
  *   const search = Search.mount(要素, { base: 'search/', hashKey: 'search', groupLabel: '巻',
@@ -455,7 +457,16 @@ mark.search-hl { background: #fef08a; color: inherit; padding: 0 1px; border-rad
       opts.onChange?.(false);
     }
 
-    async function search(q, group = -1, page = 1) {
+    // Google アナリティクスに検索語と件数を送る（Enter・検索ボタンでの検索だけ。直前と同じ語は送らない）。
+    // ページに gtag がなければ何もしない（法律新聞の写しで足していたものを正本に入れた。2026-12-07）
+    let lastSent = '';
+    function sendSearch(q, count) {
+      if (q === lastSent || typeof gtag !== 'function') return;
+      lastSent = q;
+      gtag('event', 'search', { search_term: q.slice(0, 100), result_count: String(count) });
+    }
+
+    async function search(q, group = -1, page = 1, send = false) {
       q = q.trim();
       if (input.value.trim() !== q) input.value = q;
       if (!q) { clear(); return; }
@@ -470,6 +481,7 @@ mark.search-hl { background: #fef08a; color: inherit; padding: 0 1px; border-rad
         if (my !== token) return;
         state = { q, terms, docs, group, page };
         await render();
+        if (send) sendSearch(q, docs.length);
       } catch (err) {
         if (my === token) area.innerHTML = `<div class="search-status search-error">エラーが発生しました: ${escapeHtml(err.message)}</div>`;
       } finally {
@@ -479,14 +491,9 @@ mark.search-hl { background: #fef08a; color: inherit; padding: 0 1px; border-rad
 
     // 検索は Enter・検索ボタンのときだけ（入力中には検索しない）。
     // 「×」で消したとき（search イベント）は結果を消して元の表示に戻す。
-    // 検索語はページに Google アナリティクス（gtag）があれば search イベントとして送る
+    // 検索語と件数はページに Google アナリティクス（gtag）があれば search イベントとして送る
     // （URL からの復元・絞り込み・ページ送りでは送らない）
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const q = input.value.trim();
-      if (q && typeof gtag === 'function') gtag('event', 'search', { search_term: q });
-      search(input.value);
-    });
+    form.addEventListener('submit', e => { e.preventDefault(); search(input.value, -1, 1, true); });
     input.addEventListener('search', () => { if (!input.value.trim()) clear(); });
 
     function restoreFromHash() {

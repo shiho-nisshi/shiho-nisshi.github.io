@@ -59,7 +59,26 @@
             font-size: .875rem; line-height: 1.7; }
   .pn-caption { color: #6b7280; font-size: .75rem; }
   .pn-pop a, .pn-self { white-space: nowrap; }  /* 日付は途中で折り返さない */
-  section[id], .card-issue { scroll-margin-top: 3.5rem; }
+  #top, section[id], .card-issue { scroll-margin-top: 3.5rem; }
+  /* サイト名（マウスを載せると青くなる）と、全文検索の結果から開いたときだけ出す「← 検索結果に戻る」（法律新聞と同じ） */
+  .site-title a { transition: color .15s; }
+  .site-title a:hover { color: #2563eb; }
+  /* 上端の帯（左に「← 検索結果に戻る」、右に表示の切り替え）は、スクロールしても画面の上端に残す
+     （帯の背景・下線は画面の幅いっぱいに出す。法律新聞の「← 検索結果に戻る」と同じ） */
+  .back-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap;
+              margin: 0 0 1rem; padding: .5rem 0; font-size: .875rem;
+              background: #f9fafb; box-shadow: 0 0 0 100vmax #f9fafb, 0 1px 0 100vmax #e5e7eb;
+              clip-path: inset(0 -100vmax -1px -100vmax); }
+  #back-link[hidden] { display: none; }
+  /* 表示の切り替え（上端の帯の右。オンのときは青地に ✓。法律新聞・caseda と同じ） */
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+  .tool { font: inherit; font-size: .8125rem; padding: 4px 12px; color: #374151; background: #fff; border: 1px solid #e5e7eb;
+          border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); cursor: pointer; }
+  .tool:hover { background: #f3f4f6; }
+  .tool[hidden] { display: none; }
+  .tool[aria-pressed=true] { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .tool[aria-pressed=true]::before { content: "✓ "; }
+  .no-hl mark.search-hl { background: none; padding: 0; }
   .card-issue { margin-top: 2rem; }
   .card-issue-head { font-size: 1.125rem; font-weight: 700; border-bottom: 2px solid #e5e7eb; padding-bottom: .25em; margin-bottom: .75rem; }
   .card-dategroup-head { font-weight: 500; color: #4b5563; margin: 1rem 0 .5rem; }
@@ -67,15 +86,15 @@
 </style>
 </head>
 <body class="bg-gray-50 text-gray-900 font-sans">
-<!-- 巻一覧（全文検索の結果から開いたときは検索結果）へのリンクはスクロールしても画面上端に残す -->
-<nav class="sticky top-0 z-40 bg-gray-50/95 backdrop-blur border-b border-gray-200">
-  <div class="max-w-4xl mx-auto px-4 py-2">
-    <a id="back-link" href="../index.html" class="text-sm text-blue-600 hover:underline">← 巻一覧</a>
-  </div>
-</nav>
 <div class="max-w-4xl mx-auto p-4 pb-24">
 
-<h1 id="top" class="text-2xl font-bold border-b-4 border-gray-200 pb-2 mb-4">
+<!-- サイト名（トップページへ）。その下の帯はスクロールしても上端に残す。帯の左はトップページへの「← 司法省日誌データベース」。全文検索の結果から開いたときは「← 検索結果に戻る」にする（下のスクリプト）。
+帯の右は表示の切り替え。「新字体で表示」は ../jitai.js（法律新聞と共通）が ../kanji.json で記事の文字を置き換える。
+「検索語を強調」は全文検索の結果から開いて強調した語があるときだけ出す（下のスクリプト） -->
+<p class="site-title text-2xl font-bold text-gray-900 tracking-wide mt-8 mb-6"><a href="../index.html">司法省日誌データベース</a></p>
+<div class="back-top"><a id="back-link" href="../index.html" class="text-blue-600 hover:underline">← 司法省日誌データベース</a><div class="toolbar" role="toolbar" aria-label="表示の設定"><button type="button" class="tool" data-action="normalize" data-root="#articles" data-table="../kanji.json?v=da78e22c" aria-pressed="false">新字体で表示</button><button type="button" class="tool" data-action="highlight" aria-pressed="true" hidden="">検索語を強調</button></div></div>
+
+<h1 id="top" class="text-xl font-bold border-b-4 border-gray-200 pb-2 mb-4">
 司法省日誌 七
 </h1>
 
@@ -7283,7 +7302,7 @@ function revealHashTarget() {
 window.addEventListener('hashchange', revealHashTarget);
 revealHashTarget();
 
-// 全文検索の結果から開かれたとき（?q=…）は、上端のリンクを「← 検索結果に戻る」にする。
+// 全文検索の結果から開かれたとき（?q=…）は、上端の帯のリンクを「← 検索結果に戻る」にする。
 // 検索結果ページから来た場合は、目次などで移動して増えた履歴もまとめて遡って戻る
 // （検索結果のページ番号・スクロール位置がそのまま戻る）。別タブで開いた等で戻る先が無いときは同じ検索語で開き直す
 (function () {
@@ -7334,8 +7353,10 @@ revealHashTarget();
     var reopen = btn && btn !== owner;
     close();
     if (!reopen) return;
+    // 「新字体で表示」で文字を置き換えていても、元の文字の氏名で照らし合わせる（jitai.js の jitaiText）
+    var name = window.jitaiText ? window.jitaiText(btn) : btn.textContent;
     var tpl = Array.prototype.find.call(btn.closest('section').querySelectorAll('template.pn-data'),
-      function (t) { return t.dataset.name === btn.textContent; });
+      function (t) { return t.dataset.name === name; });
     if (!tpl) return;
     pop = document.createElement('div');
     pop.className = 'pn-pop';
@@ -7352,12 +7373,25 @@ revealHashTarget();
 })();
 </script>
 <script src="../viewer.js?v=23ae2245" defer></script>
-<script src="../search/search.js?v=5186a4c2" defer></script>
+<script src="../search/search.js?v=7ad61df5" defer></script>
+<script src="../jitai.js?v=711726d2" defer></script>
 <script>
-// 全文検索の結果から開かれたとき（?q=…）は、本文中の検索語を強調して該当箇所へ移る
-addEventListener('DOMContentLoaded', () => Search.highlightFromQuery({ base: '../search/', root: '#articles' }));
+// 全文検索の結果から開かれたとき（?q=…）は、本文中の検索語を強調して該当箇所へ移る。
+// 強調した語があれば、右上の「検索語を強調」を出す（押すと強調を消す・戻す）。
+// 強調が済むまで「新字体で表示」の置き換えを待ってもらう（jitai.js の window.jitaiWait）
+addEventListener('DOMContentLoaded', () => (window.jitaiWait = Search.highlightFromQuery({ base: '../search/', root: '#articles' })).then(() => {
+  var root = document.getElementById('articles');
+  var btn = document.querySelector('.toolbar [data-action="highlight"]');
+  if (!root.querySelector('mark.search-hl') || !btn) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    root.classList.toggle('no-hl', !on);
+  });
+}));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=8e2dc057" defer></script>
+<script src="../proof.js?v=4001138f" defer></script>
 </body>
 </html>

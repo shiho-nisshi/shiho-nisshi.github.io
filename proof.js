@@ -14,6 +14,11 @@
     return url.replace(new RegExp('=' + key + '(?=&|$)'), '=' + encodeURIComponent(value));
   }
 
+  // 要素の文字列。「新字体で表示」（jitai.js）で文字を置き換えていても、元の文字で取り出す
+  function text(el) {
+    return window.jitaiText ? window.jitaiText(el) : el.textContent;
+  }
+
   // 表示中の本文を文字列にする。人事記事の表（.jinji）は1行1行、空でない列を全角スペースでつなぐ（build.py の p_text と同じ形）。
   // 正誤記事の訂正の後ろの訂正対象へのリンク（.seg-ref）は本文ではないので読まない
   function bodyText(body) {
@@ -23,18 +28,18 @@
       if (n.nodeName === 'TABLE') {
         if (out && out.slice(-1) !== '\n') out += '\n';
         Array.prototype.forEach.call(n.rows, function (tr) {
-          out += Array.prototype.map.call(tr.cells, function (td) { return td.textContent; })
+          out += Array.prototype.map.call(tr.cells, function (td) { return text(td); })
             .filter(function (s) { return s; }).join('　') + '\n';
         });
       } else {
-        out += n.textContent;
+        out += text(n);
       }
     });
     return out.replace(/\n+$/, '');
   }
 
   function openForm(card) {
-    var head = card.querySelector('.item-body').previousElementSibling.textContent;
+    var head = text(card.querySelector('.item-body').previousElementSibling);
     var text = bodyText(card.querySelector('.item-body'));
     var url = fill(fill(formUrl, 'ID', card.id), 'HEAD', head);
     var full = fill(url, 'TEXT', text);
