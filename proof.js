@@ -20,11 +20,17 @@
   }
 
   // 表示中の本文を文字列にする。人事記事の表（.jinji）は1行1行、空でない列を全角スペースでつなぐ（build.py の p_text と同じ形）。
-  // 正誤記事の訂正の後ろの訂正対象へのリンク（.seg-ref）は本文ではないので読まない
+  // 正誤記事の訂正の後ろの訂正対象へのリンク（.seg-ref）は本文ではないので読まない。
+  // 頭注（.headnotes）は本文の続きを切らないよう、本文の末尾に1つ1行で回す（build.py の article_text と同じ）
   function bodyText(body) {
     var out = '';
+    var notes = [];
     body.childNodes.forEach(function (n) {
       if (n.nodeType === 1 && n.classList.contains('seg-ref')) return;
+      if (n.nodeType === 1 && n.classList.contains('headnotes')) {
+        n.querySelectorAll('.headnote').forEach(function (h) { notes.push(text(h)); });
+        return;
+      }
       if (n.nodeName === 'TABLE') {
         if (out && out.slice(-1) !== '\n') out += '\n';
         Array.prototype.forEach.call(n.rows, function (tr) {
@@ -35,7 +41,8 @@
         out += text(n);
       }
     });
-    return out.replace(/\n+$/, '');
+    out = out.replace(/\n+$/, '');
+    return notes.length ? [out].concat(notes).join('\n') : out;
   }
 
   function openForm(card) {

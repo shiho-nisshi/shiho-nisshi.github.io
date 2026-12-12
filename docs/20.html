@@ -21,6 +21,18 @@
 </script>
 <style>
   .item-body { white-space: pre-wrap; word-break: break-all; }
+  /* 頭注（note place="top"。原本の上の欄外の注）: 頭注のある記事だけ本文の左に余白をとり、その余白の、頭注の位置の行の高さに
+     小さく出す（law-platform の arthis と同じ形）。続けて並ぶ頭注は1つの .headnotes にまとめて重ならないようにする。
+     幅の狭い画面では余白をとらず、その位置に枠で囲んだ1行として出す */
+  .item-body.has-headnotes { position: relative; padding-left: 10em; }
+  .headnotes { position: absolute; left: 0; width: 9em; display: flex; flex-direction: column; gap: 3px;
+               white-space: normal; text-align: right; font-size: .75rem; line-height: 1.45; color: #6b7280; }
+  .headnote { padding-right: .5em; border-right: 2px solid #e5e7eb; }
+  @media (max-width: 640px) {
+    .item-body.has-headnotes { padding-left: 0; }
+    .headnotes { position: static; width: auto; margin: .2em 0; text-align: left; }
+    .headnote { padding: .1em .5em; border: 1px solid #e5e7eb; border-radius: 3px; }
+  }
   /* 人事記事の「辞令　官職　氏名」（罫線なしの表） */
   .jinji { border-collapse: collapse; }
   .jinji td { padding: 0 1.5em 0 0; vertical-align: top; }
@@ -8655,6 +8667,6 @@ addEventListener('DOMContentLoaded', () => (window.jitaiWait = Search.highlightF
 }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=4001138f" defer></script>
+<script src="../proof.js?v=0286d632" defer></script>
 </body>
 </html>

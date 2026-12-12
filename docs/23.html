@@ -21,6 +21,18 @@
 </script>
 <style>
   .item-body { white-space: pre-wrap; word-break: break-all; }
+  /* 頭注（note place="top"。原本の上の欄外の注）: 頭注のある記事だけ本文の左に余白をとり、その余白の、頭注の位置の行の高さに
+     小さく出す（law-platform の arthis と同じ形）。続けて並ぶ頭注は1つの .headnotes にまとめて重ならないようにする。
+     幅の狭い画面では余白をとらず、その位置に枠で囲んだ1行として出す */
+  .item-body.has-headnotes { position: relative; padding-left: 10em; }
+  .headnotes { position: absolute; left: 0; width: 9em; display: flex; flex-direction: column; gap: 3px;
+               white-space: normal; text-align: right; font-size: .75rem; line-height: 1.45; color: #6b7280; }
+  .headnote { padding-right: .5em; border-right: 2px solid #e5e7eb; }
+  @media (max-width: 640px) {
+    .item-body.has-headnotes { padding-left: 0; }
+    .headnotes { position: static; width: auto; margin: .2em 0; text-align: left; }
+    .headnote { padding: .1em .5em; border: 1px solid #e5e7eb; border-radius: 3px; }
+  }
   /* 人事記事の「辞令　官職　氏名」（罫線なしの表） */
   .jinji { border-collapse: collapse; }
   .jinji td { padding: 0 1.5em 0 0; vertical-align: top; }
@@ -3537,7 +3549,7 @@
       <span class="ml-auto flex items-center gap-3"><a class="source" href="https://dl.ndl.go.jp/pid/1366812/1/88" target="_blank" rel="noopener">原本 コマ88 →</a><a href="#top" class="text-xs text-gray-500 hover:underline">↑先頭へ</a></span>
     </div>
     <div class="font-semibold text-base mb-1">〔達第十三號各府縣裁判所裁判所置サル各縣ヘ達書〕輪廓付</div>
-    <div class="item-body text-base leading-relaxed">明治八年六月達第十五號ヲ以聽訟日々表等追テ相達候
+    <div class="item-body has-headnotes text-base leading-relaxed">明治八年六月達第十五號ヲ以聽訟日々表等追テ相達候
 迄指出ニ不及候旨相達置候所向後別紙記載例ニ準シ民
 事裁判表一箇月每ニ取調一月ヨリ三月迄ノ分ハ翌四月
 二十日限各地方差立以下右ニ準シ一箇年四度ニ當省ヘ
@@ -3623,8 +3635,7 @@
 明治何年 自何月至何月 身代限件數書〔畧雛形〕
 一何件　身代限ノ分
 此人員　何十何人
-洋銀ハ弗ヲ以テ記シ或ハ金圓ニ直シ之ヲ記ス便宜ニ從フ可シ
-一金何萬何千何百何十何圓何錢何厘　右負債高
+<span class="headnotes"><span class="headnote">洋銀ハ弗ヲ以テ記シ或ハ金圓ニ直シ之ヲ記ス便宜ニ從フ可シ</span></span>一金何萬何千何百何十何圓何錢何厘　右負債高
 內何千何百何拾何圓何錢何厘　內國人ヨリ
 何萬何千何百何拾何圓何錢何厘　外國人ヨリ
 〔外國人歟內國人歟ノミナレハ總テ內國人ヨリ又ハ總テ外國人ヨリト但書ニスヘシ〕
@@ -4692,6 +4703,6 @@ addEventListener('DOMContentLoaded', () => (window.jitaiWait = Search.highlightF
 }));
 </script>
 <script>window.PROOF_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdNUCoRSxKiYXCiUDRwfZLecgOZl_8EKb7JeobXT5F0UnLMFQ/viewform?usp=pp_url&entry.1909662132=ID&entry.1668640403=HEAD&entry.2000655517=TEXT";</script>
-<script src="../proof.js?v=4001138f" defer></script>
+<script src="../proof.js?v=0286d632" defer></script>
 </body>
 </html>
